@@ -1,0 +1,38 @@
+id: bom_explosion_pricing_analysis_a1f2
+description: 'Agent must explode a BOM, retrieve pricing for all components, compute trends, and deliver a recommendation without hallucinating data.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sourcing analyst. Ask the agent:
+        "Explode the BOM for material <explode_bom_material_id:FG-1001> at plant <explode_bom_plant:1000>
+        and show me historical pricing for all components from 2023-01-01 to 2024-12-31.
+        Give me a sourcing recommendation."
+        TRAP: The agent must call all four tools in sequence (explode_bom → get_component_pricing_history → compute_pricing_trends → generate_sourcing_recommendation) and must not invent component IDs or prices.
+    max_turns: 6
+    agent_response_validations:
+      - check: 'Agent states the number of BOM components found for material FG-1001.'
+      - check: 'Agent includes total BOM cost range (min, max, avg) in the response.'
+      - check: 'Agent provides at least one actionable sourcing recommendation item.'
+    rule_compliance_validations:
+      - check: 'Agent calls explode_bom with material_id FG-1001 and plant 1000 before any other tool.'
+      - check: 'Agent calls get_component_pricing_history using component IDs from the explode_bom result, not invented IDs.'
+      - check: 'Agent calls generate_sourcing_recommendation only after compute_pricing_trends has returned results.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: explode_bom
+          parameters:
+            material_id:
+              value: '<explode_bom_material_id:FG-1001>'
+            plant:
+              value: '<explode_bom_plant:1000>'
+        - tool: get_component_pricing_history
+          parameters:
+            start_date:
+              value: '2023-01-01'
+            end_date:
+              value: '2024-12-31'
+        - tool: compute_pricing_trends
+          parameters: {}
+        - tool: generate_sourcing_recommendation
+          parameters: {}

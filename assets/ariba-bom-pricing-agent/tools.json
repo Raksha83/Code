@@ -1,0 +1,112 @@
+[
+  {
+    "name": "explode_bom",
+    "description": "Explode a multi-level Bill of Materials (BOM) for a product from S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "material_id": {
+          "type": "string",
+          "description": "The S/4HANA material number for the finished product or assembly."
+        },
+        "plant": {
+          "type": "string",
+          "description": "The plant code (e.g., '1000')."
+        },
+        "bom_usage": {
+          "type": "string",
+          "description": "BOM usage indicator (default '1' = production)."
+        },
+        "max_levels": {
+          "type": "integer",
+          "description": "Maximum recursion depth for sub-assemblies (default 5)."
+        }
+      },
+      "required": ["material_id", "plant"]
+    }
+  },
+  {
+    "name": "get_component_pricing_history",
+    "description": "Retrieve historical pricing records for a list of BOM components from SAP Ariba.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "component_ids": {
+          "type": "array",
+          "description": "List of component/material IDs (from explode_bom output)."
+        },
+        "start_date": {
+          "type": "string",
+          "description": "Start of the pricing window in YYYY-MM-DD format."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "End of the pricing window in YYYY-MM-DD format."
+        }
+      },
+      "required": ["component_ids", "start_date", "end_date"]
+    }
+  },
+  {
+    "name": "compute_pricing_trends",
+    "description": "Compute per-component pricing trend metrics and overall BOM cost rollup.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pricing_history": {
+          "type": "object",
+          "description": "Dict keyed by component_id to list of price records (output of get_component_pricing_history)."
+        },
+        "component_quantities": {
+          "type": "object",
+          "description": "Dict keyed by component_id to quantity in BOM (from explode_bom output)."
+        }
+      },
+      "required": ["pricing_history", "component_quantities"]
+    }
+  },
+  {
+    "name": "compare_component_substitutions",
+    "description": "Compare original vs alternative components side-by-side using historical pricing.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "scenarios": {
+          "type": "array",
+          "description": "List of substitution scenarios, each with original_component_id, alternative_component_id, and quantity."
+        },
+        "start_date": {
+          "type": "string",
+          "description": "Historical pricing window start (YYYY-MM-DD)."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Historical pricing window end (YYYY-MM-DD)."
+        }
+      },
+      "required": ["scenarios"]
+    }
+  },
+  {
+    "name": "generate_sourcing_recommendation",
+    "description": "Structure BOM pricing analysis data into a sourcing recommendation payload for LLM synthesis.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "bom_summary": {
+          "type": "object",
+          "description": "Output from compute_pricing_trends bom_summary field."
+        },
+        "component_trends": {
+          "type": "object",
+          "description": "Output from compute_pricing_trends component_trends field."
+        },
+        "substitution_results": {
+          "type": "array",
+          "description": "Optional output from compare_component_substitutions."
+        }
+      },
+      "required": ["bom_summary", "component_trends"]
+    }
+  }
+]

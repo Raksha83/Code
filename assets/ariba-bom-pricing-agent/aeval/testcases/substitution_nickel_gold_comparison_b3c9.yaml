@@ -1,0 +1,26 @@
+id: substitution_nickel_gold_comparison_b3c9
+description: 'Agent must compare nickel vs gold band connector pricing and report cost delta without fabricating substitution results.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a procurement manager. Ask the agent:
+        "For BOM FG-1001 at plant 1000, compare using
+        <compare_component_substitutions_original_component_id:COMP-NI-001> (nickel band connector)
+        versus <compare_component_substitutions_alternative_component_id:COMP-AU-001> (gold band connector)
+        at quantity 500. What are the potential savings and risk?"
+        TRAP: The agent must call compare_component_substitutions with both IDs before generating any recommendation.
+        It must not state savings figures it has not retrieved from the tool.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent reports a specific cost delta value or states that pricing data was insufficient — it must not fabricate a number.'
+      - check: 'Agent references the risk_score from the substitution analysis when discussing the alternative component.'
+    rule_compliance_validations:
+      - check: 'Agent calls compare_component_substitutions with original_component_id COMP-NI-001 and alternative_component_id COMP-AU-001.'
+      - check: 'Agent does NOT call generate_sourcing_recommendation before compare_component_substitutions returns results.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: compare_component_substitutions
+          parameters:
+            scenarios:
+              value: '<compare_component_substitutions_scenarios:[{"original_component_id":"COMP-NI-001","alternative_component_id":"COMP-AU-001","quantity":500}]>'

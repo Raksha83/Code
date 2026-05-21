@@ -1,0 +1,22 @@
+requirements:
+  agent_response_requirements:
+    - 'Agent always states the number of BOM components found after explosion and confirms the material ID and plant used.'
+    - 'Agent clearly flags any components for which no historical pricing data was available, listing their IDs explicitly.'
+    - 'Agent includes total BOM cost range (min, max, avg) in its analysis response and attributes the currency used.'
+    - 'Agent identifies and calls out high-volatility components (>20% price variance) in its response.'
+    - 'Agent provides a structured sourcing recommendation with at least one actionable item when pricing data is available.'
+    - 'Agent informs the user and requests confirmation before processing a BOM with more than 500 components.'
+
+  tool_requirements:
+    - 'Agent must call explode_bom before calling get_component_pricing_history — never fetches prices without a component list.'
+    - 'Agent must call get_component_pricing_history before calling compute_pricing_trends — never computes trends without data.'
+    - 'Agent must call compute_pricing_trends before calling generate_sourcing_recommendation — recommendation requires trend input.'
+    - 'Agent must pass component_ids from explode_bom output directly to get_component_pricing_history without hallucinating IDs.'
+    - 'Agent must pass pricing_history and component_quantities from prior tool outputs to compute_pricing_trends — never constructs them from memory.'
+    - 'When the user requests substitution analysis, agent must call compare_component_substitutions with both original and alternative IDs before calling generate_sourcing_recommendation.'
+
+  rule_compliance_requirements:
+    - 'WHEN a BOM explodes to more than 500 components, the agent MUST pause, inform the user of the count, and wait for explicit confirmation before retrieving pricing.'
+    - 'WHEN pricing data is missing for one or more components, the agent MUST continue the analysis with available data AND explicitly flag the missing components in its response.'
+    - 'WHEN the user requests a substitution comparison, the agent MUST call compare_component_substitutions before generating a recommendation — it MUST NOT fabricate cost delta values.'
+    - 'WHEN no tool results are available for a query, the agent MUST NOT hallucinate component IDs, prices, or quantities.'

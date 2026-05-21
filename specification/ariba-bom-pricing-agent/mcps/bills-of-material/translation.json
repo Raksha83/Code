@@ -1,0 +1,99 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_BILL_OF_MATERIAL_SRV_0002:v2",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "sap.mcp/bills_of_material",
+    "title": "bills_of_material",
+    "version": "1.0.0",
+    "description": "MCP server for the SAP S/4HANA Bills of Material OData API v2. Supports BOM explosion and component retrieval."
+  },
+  "tools": [
+    {
+      "name": "GET_BillOfMaterialHeader",
+      "title": "GET_BillOfMaterialHeader",
+      "description": "Retrieve Bill of Material header records from S/4HANA. Filter by Material and BillOfMaterialVariant to find specific BOMs.",
+      "openApiType": {
+        "path": "/BillOfMaterialHeader",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "Material",
+            "description": "The material number of the finished product or assembly (e.g., 'FG-1001').",
+            "in": "query",
+            "newParameterName": "Material"
+          },
+          {
+            "name": "Plant",
+            "description": "Plant code (e.g., '1000').",
+            "in": "query",
+            "newParameterName": "Plant"
+          },
+          {
+            "name": "BillOfMaterialVariant",
+            "description": "BOM usage/variant identifier (e.g., '1' for production BOM).",
+            "in": "query",
+            "newParameterName": "BillOfMaterialVariant"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, e.g. 'to_BillOfMaterialItem' to include component items inline.",
+            "in": "query",
+            "newParameterName": "expand"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return. Always set to 100 or less.",
+            "in": "query",
+            "newParameterName": "top"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "GET_BillOfMaterialItem",
+      "title": "GET_BillOfMaterialItem",
+      "description": "Retrieve individual Bill of Material component items from S/4HANA. Filter by BillOfMaterial to get all components for a given BOM.",
+      "openApiType": {
+        "path": "/BillOfMaterialItem",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "BillOfMaterial",
+            "description": "Internal BOM identifier returned by GET_BillOfMaterialHeader.",
+            "in": "query",
+            "newParameterName": "BillOfMaterial"
+          },
+          {
+            "name": "BillOfMaterialComponent",
+            "description": "Filter by component material number.",
+            "in": "query",
+            "newParameterName": "BillOfMaterialComponent"
+          },
+          {
+            "name": "$filter",
+            "description": "OData filter expression (e.g., \"BillOfMaterialCategory eq 'M'\").",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return. Always set to 100 or less.",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Number of records to skip for pagination.",
+            "in": "query",
+            "newParameterName": "skip"
+          }
+        ],
+        "requestBody": {}
+      }
+    }
+  ]
+}

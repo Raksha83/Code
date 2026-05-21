@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "sap.ord/ordId": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_pricing_product_sourcing_MCP:v1"
+    },
+    "sap.mcpbuilder/translation": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_pricing_product_sourcing_MCP:v1"
+    },
+    "sap.ord/originalApiResourceOrdId": "customer:apiResource:ariba_pricing_product_sourcing:v1"
+  },
+  "$schema": "https://pages.github.tools.sap/CPA/mcp-protocol/spec-v1/mcp-server-card-spec.schema.json",
+  "remotes": [],
+  "capabilities": {
+    "tools": {},
+    "prompts": {}
+  },
+  "supportedProtocolVersions": [
+    "2025-11-25"
+  ],
+  "name": "sap.mcp/pricing_api_for_product_sourcing_price_information",
+  "title": "pricing_api_for_product_sourcing_price_information",
+  "version": "1.0.0",
+  "description": "MCP server for the pricing_api_for_product_sourcing_price_information service.",
+  "tools": [
+    {
+      "name": "GetDetails",
+      "title": "GetDetails",
+      "description": "Get the pricing information from your realm either in JSON or XML format",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "realm",
+          "filter"
+        ],
+        "properties": {
+          "realm": {
+            "description": "Unique identifier of the realm. Example: s4All"
+          },
+          "filter": {
+            "description": "$filter expression combining objectType, fromDate, toDate parameters using eq/in/and operators. Example: objectType in (ItemPrice, bom) and fromdate eq '2020-04-29T09:30:00-08:00' and todate eq '2020-04-29T21:50:00-08:00'"
+          }
+        }
+      }
+    }
+  ]
+}

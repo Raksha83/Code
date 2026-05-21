@@ -1,0 +1,103 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Operational Reporting for Sourcing - Synchronous API",
+    "version": "1.0.0",
+    "description": "SAP Ariba Operational Reporting for Sourcing - Synchronous API. Provides access to sourcing transaction data."
+  },
+  "paths": {
+    "/views/{viewTemplateName}": {
+      "get": {
+        "summary": "Get sourcing transaction data",
+        "description": "Synchronous API to get sourcing transaction data, appropriate for smaller result sets.",
+        "operationId": "GET_views_viewTemplateName",
+        "parameters": [
+          {
+            "name": "viewTemplateName",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "View template name"
+          },
+          {
+            "name": "realm",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Customer realm name"
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter criteria to query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Records": {
+                      "type": "array",
+                      "items": { "type": "object" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/{viewTemplateName}/count": {
+      "get": {
+        "summary": "Get records count",
+        "description": "Synchronous API to get records count for a given view template.",
+        "operationId": "GET_views_viewTemplateName_count",
+        "parameters": [
+          {
+            "name": "viewTemplateName",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "View template name"
+          },
+          {
+            "name": "realm",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Customer realm name"
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter criteria to query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Count": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+    "mcpTranslationVersion": "0.1",
+    "target": {
+        "ordId": "customer:apiResource:ariba_operational_reporting_sourcing:v1",
+        "type": "openapi-v3"
+    },
+    "serverInfo": {
+        "name": "sap.mcp/operational_reporting_for_sourcing_synchronous_api",
+        "title": "operational_reporting_for_sourcing_synchronous_api",
+        "version": "1.0.0",
+        "description": "MCP server for the operational_reporting_for_sourcing_synchronous_api service."
+    },
+    "tools": [
+        {
+            "name": "GET_views_viewTemplateName",
+            "title": "GET_views_viewTemplateName",
+            "description": "Synchronous API to get sourcing transaction data, appropriate for smaller result sets.",
+            "openApiType": {
+                "path": "/views/{viewTemplateName}",
+                "method": "get",
+                "operationId": "GET_views_viewTemplateName",
+                "parameters": [
+                    {
+                        "name": "viewTemplateName",
+                        "description": "View template name",
+                        "in": "path",
+                        "newParameterName": "viewtemplatename"
+                    },
+                    {
+                        "name": "realm",
+                        "description": "Customer realm name",
+                        "in": "query",
+                        "newParameterName": "realm"
+                    },
+                    {
+                        "name": "filters",
+                        "description": "Filter criteria to query",
+                        "in": "query",
+                        "newParameterName": "filters"
+                    }
+                ],
+                "requestBody": {}
+            }
+        },
+        {
+            "name": "GET_views_viewTemplateName_count",
+            "title": "GET_views_viewTemplateName_count",
+            "description": "Synchronous API to get records count for a given view template.",
+            "openApiType": {
+                "path": "/views/{viewTemplateName}/count",
+                "method": "get",
+                "operationId": "GET_views_viewTemplateName_count",
+                "parameters": [
+                    {
+                        "name": "viewTemplateName",
+                        "description": "View template name",
+                        "in": "path",
+                        "newParameterName": "viewtemplatename"
+                    },
+                    {
+                        "name": "realm",
+                        "description": "Customer realm name",
+                        "in": "query",
+                        "newParameterName": "realm"
+                    },
+                    {
+                        "name": "filters",
+                        "description": "Filter criteria to query",
+                        "in": "query",
+                        "newParameterName": "filters"
+                    }
+                ],
+                "requestBody": {}
+            }
+        }
+    ]
+}

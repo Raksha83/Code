@@ -1,0 +1,151 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Bills of Material",
+    "version": "2.0.0",
+    "description": "SAP S/4HANA Bills of Material OData API v2 (sap.s4:apiResource:API_BILL_OF_MATERIAL_SRV_0002:v2)."
+  },
+  "paths": {
+    "/BillOfMaterialHeader": {
+      "get": {
+        "summary": "Get BOM headers",
+        "description": "Retrieve Bill of Material header records. Filter by Material, Plant, and BillOfMaterialVariant.",
+        "operationId": "GET_BillOfMaterialHeader",
+        "parameters": [
+          {
+            "name": "Material",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "The material number of the finished product or assembly."
+          },
+          {
+            "name": "Plant",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Plant code (e.g. 1000)."
+          },
+          {
+            "name": "BillOfMaterialVariant",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "BOM usage/variant identifier."
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Expand related entities, e.g. to_BillOfMaterialItem."
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" },
+            "description": "Maximum number of records to return."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "BOM header records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "BillOfMaterial": { "type": "string" },
+                          "BillOfMaterialVariant": { "type": "string" },
+                          "Material": { "type": "string" },
+                          "Plant": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/BillOfMaterialItem": {
+      "get": {
+        "summary": "Get BOM items/components",
+        "description": "Retrieve individual Bill of Material component items.",
+        "operationId": "GET_BillOfMaterialItem",
+        "parameters": [
+          {
+            "name": "BillOfMaterial",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Internal BOM identifier."
+          },
+          {
+            "name": "BillOfMaterialComponent",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter by component material number."
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "OData filter expression."
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" },
+            "description": "Maximum number of records to return."
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" },
+            "description": "Number of records to skip for pagination."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "BOM component items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "BillOfMaterial": { "type": "string" },
+                          "BillOfMaterialComponent": { "type": "string" },
+                          "BOMItemDescription": { "type": "string" },
+                          "BillOfMaterialItemQuantity": { "type": "string" },
+                          "BillOfMaterialItemUnit": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

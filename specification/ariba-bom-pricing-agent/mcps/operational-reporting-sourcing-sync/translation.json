@@ -1,0 +1,81 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "customer:apiResource:ariba_operational_reporting_sourcing:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "customer.mcp/ariba_operational_reporting_sourcing",
+    "title": "ariba_operational_reporting_sourcing",
+    "version": "1.0.0",
+    "description": "MCP server for SAP Ariba Operational Reporting for Sourcing - Synchronous API."
+  },
+  "tools": [
+    {
+      "name": "GET_views_viewTemplateName",
+      "title": "GET_views_viewTemplateName",
+      "description": "Synchronous API to get sourcing transaction data. Appropriate for smaller result sets. Provide a viewTemplateName and optional filters to retrieve historical sourcing data by material, supplier, or date range.",
+      "openApiType": {
+        "path": "/views/{viewTemplateName}",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "viewTemplateName",
+            "description": "The view template name identifying the sourcing data view (e.g., 'sourcing_history', 'award_history').",
+            "in": "path",
+            "newParameterName": "viewTemplateName"
+          },
+          {
+            "name": "realm",
+            "description": "Customer realm name (Ariba site identifier).",
+            "in": "query",
+            "newParameterName": "realm"
+          },
+          {
+            "name": "filters",
+            "description": "JSON filter criteria. Supports materialId, supplierId, startDate, endDate fields.",
+            "in": "query",
+            "newParameterName": "filters"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return. Always set to 100 or less.",
+            "in": "query",
+            "newParameterName": "top"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "GET_views_viewTemplateName_count",
+      "title": "GET_views_viewTemplateName_count",
+      "description": "Synchronous API to get the total record count for a sourcing data view.",
+      "openApiType": {
+        "path": "/views/{viewTemplateName}/count",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "viewTemplateName",
+            "description": "The view template name.",
+            "in": "path",
+            "newParameterName": "viewTemplateName"
+          },
+          {
+            "name": "realm",
+            "description": "Customer realm name.",
+            "in": "query",
+            "newParameterName": "realm"
+          },
+          {
+            "name": "filters",
+            "description": "JSON filter criteria.",
+            "in": "query",
+            "newParameterName": "filters"
+          }
+        ],
+        "requestBody": {}
+      }
+    }
+  ]
+}

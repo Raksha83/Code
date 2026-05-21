@@ -1,0 +1,18 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: ariba-bom-pricing-agent-e548b
+  version: 1.0.0
+  description: >
+    AI agent that explodes Bills of Materials and analyzes historical component-level
+    pricing from SAP Ariba to enable cost optimization, substitution decisions, and
+    strategic sourcing intelligence.
+
+assets:
+  - ref: ./assets/ariba-bom-pricing-agent/asset.yaml
+  - ref: ./assets/s4-bom-mcp-server/asset.yaml
+  - ref: ./assets/s4-bom-comparison-mcp-server/asset.yaml
+  - ref: ./assets/ariba-pricing-mcp-server/asset.yaml
+  - ref: ./assets/ariba-cost-breakdown-mcp-server/asset.yaml
+  - ref: ./assets/ariba-operational-reporting-mcp-server/asset.yaml

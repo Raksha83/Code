@@ -1,0 +1,52 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: ariba-bom-pricing-agent
+  version: 1.0.0
+  description: >
+    AI agent that explodes multi-level BOMs, retrieves historical pricing from
+    SAP Ariba, computes pricing trends, supports component substitution scenario
+    analysis, and delivers strategic sourcing recommendations.
+
+type: agent
+
+container:
+  buildPath: .
+  port: 5000
+
+requires:
+  - name: s4-bom-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:API_BILL_OF_MATERIAL_SRV_0002_MCP:v2
+  - name: s4-bom-comparison-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:API_BILLOFMATERIAL_COMPARISON_SRV_MCP:v1
+  - name: ariba-pricing-mcp-server
+    kind: mcp-server
+    ordId: customer:apiResource:ariba_pricing_product_sourcing_MCP:v1
+  - name: ariba-cost-breakdown-mcp-server
+    kind: mcp-server
+    ordId: customer:apiResource:ariba_cost_breakdown_MCP:v1
+  - name: ariba-operational-reporting-mcp-server
+    kind: mcp-server
+    ordId: customer:apiResource:ariba_operational_reporting_sourcing_MCP:v1
+
+probes:
+  startup:
+    path: /health
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /health
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

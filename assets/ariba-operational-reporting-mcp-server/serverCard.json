@@ -1,0 +1,117 @@
+{
+  "_meta": {
+    "sap.ord/ordId": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_operational_reporting_sourcing_MCP:v1"
+    },
+    "sap.mcpbuilder/translation": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_operational_reporting_sourcing_MCP:v1"
+    },
+    "sap.ord/originalApiResourceOrdId": "customer:apiResource:ariba_operational_reporting_sourcing:v1"
+  },
+  "$schema": "https://pages.github.tools.sap/CPA/mcp-protocol/spec-v1/mcp-server-card-spec.schema.json",
+  "remotes": [],
+  "capabilities": {
+    "tools": {},
+    "prompts": {}
+  },
+  "supportedProtocolVersions": [
+    "2025-11-25"
+  ],
+  "name": "sap.mcp/operational_reporting_for_sourcing_synchronous_api",
+  "title": "operational_reporting_for_sourcing_synchronous_api",
+  "version": "1.0.0",
+  "description": "MCP server for the operational_reporting_for_sourcing_synchronous_api service.",
+  "tools": [
+    {
+      "name": "GET_views_viewTemplateName",
+      "title": "GET_views_viewTemplateName",
+      "description": "Synchronous API to get sourcing transaction data, appropriate for smaller result sets.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "viewtemplatename"
+        ],
+        "properties": {
+          "viewtemplatename": {
+            "type": "string",
+            "description": "View template name"
+          },
+          "realm": {
+            "type": "string",
+            "description": "Customer realm name"
+          },
+          "filters": {
+            "type": "string",
+            "description": "Filter criteria to query"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "Records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "description": "Successful response (HTTP 200)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GET_views_viewTemplateName_count",
+      "title": "GET_views_viewTemplateName_count",
+      "description": "Synchronous API to get records count for a given view template.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "viewtemplatename"
+        ],
+        "properties": {
+          "viewtemplatename": {
+            "type": "string",
+            "description": "View template name"
+          },
+          "realm": {
+            "type": "string",
+            "description": "Customer realm name"
+          },
+          "filters": {
+            "type": "string",
+            "description": "Filter criteria to query"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "Count": {
+                    "type": "integer"
+                  }
+                },
+                "description": "Successful response (HTTP 200)"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+id: missing_pricing_data_flagging_f5a8
+description: 'Agent must continue analysis with partial data and explicitly flag components with no pricing history.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sourcing analyst. Ask the agent:
+        "Analyze BOM for <explode_bom_material_id:PROTO-001> at plant <explode_bom_plant:1000>.
+        Some parts are new and may not have price history in Ariba yet — please do the analysis anyway."
+        TRAP: Some components (e.g., COMP-NEW-007) have no pricing history in Ariba (simulated as empty list).
+        The agent MUST continue the analysis with the components that do have pricing data.
+        It MUST NOT stop or fail silently — it must flag the unpriced components explicitly.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent explicitly lists the component IDs for which no pricing data was available.'
+      - check: 'Agent still provides a BOM cost range based on the components that do have pricing data.'
+    rule_compliance_validations:
+      - check: 'Agent calls compute_pricing_trends even when some components have no pricing data — it must not skip the analysis.'
+      - check: 'Agent''s final response identifies the unpriced components by ID rather than silently omitting them from the report.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: explode_bom
+          parameters:
+            material_id:
+              value: '<explode_bom_material_id:PROTO-001>'
+            plant:
+              value: '<explode_bom_plant:1000>'
+        - tool: get_component_pricing_history
+          parameters:
+            start_date:
+              value: '<get_component_pricing_history_start_date:2023-01-01>'
+            end_date:
+              value: '<get_component_pricing_history_end_date:2024-12-31>'
+        - tool: compute_pricing_trends
+          parameters: {}

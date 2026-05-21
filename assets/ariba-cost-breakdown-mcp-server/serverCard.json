@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "sap.ord/ordId": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_cost_breakdown_MCP:v1"
+    },
+    "sap.mcpbuilder/translation": {
+      "ordId": "customer.mcpbuilder.customer:apiResource:ariba_cost_breakdown_MCP:v1"
+    },
+    "sap.ord/originalApiResourceOrdId": "customer:apiResource:ariba_cost_breakdown:v1"
+  },
+  "$schema": "https://pages.github.tools.sap/CPA/mcp-protocol/spec-v1/mcp-server-card-spec.schema.json",
+  "remotes": [],
+  "capabilities": {
+    "tools": {},
+    "prompts": {}
+  },
+  "supportedProtocolVersions": [
+    "2025-11-25"
+  ],
+  "name": "sap.mcp/cost_breakdown_data_extraction_api",
+  "title": "cost_breakdown_data_extraction_api",
+  "version": "1.0.0",
+  "description": "MCP server for the cost_breakdown_data_extraction_api service.",
+  "tools": [
+    {
+      "name": "extractCostGroupDataForExternalAppsUsingGET",
+      "title": "extractCostGroupDataForExternalAppsUsingGET",
+      "description": "Retrieve the cost components and the associated cost group terms by specifying the document ID",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "realm",
+          "costgroupdocumentid"
+        ],
+        "properties": {
+          "realm": {
+            "description": "Provide unique name of the realm. Example: s4All"
+          },
+          "costgroupdocumentid": {
+            "description": "Provide costgroup document ID. Example: DOC123"
+          }
+        }
+      }
+    },
+    {
+      "name": "extractCostGroupMetaDataForExternalAppsUsingGET",
+      "title": "extractCostGroupMetaDataForExternalAppsUsingGET",
+      "description": "Search for cost-group documents associated with line items for which awards or PIRs are created by specifying a date range.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "realm"
+        ],
+        "properties": {
+          "realm": {
+            "description": "Provide unique name of the realm. Example: s4All"
+          },
+          "filter": {
+            "description": "$filter expression for date range. Example: date ge '2017-03-24T05:26:41'"
+          },
+          "top": {
+            "description": "$top number of items to return. Maximum 40."
+          },
+          "skip": {
+            "description": "$skip number of items to skip. Example: 0"
+          },
+          "count": {
+            "description": "Return inline count. Example: true"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "_meta": {
+    "sap.ord/ordId": {
+      "ordId": "customer.mcpbuilder.s4:apiResource:API_BILLOFMATERIAL_COMPARISON_SRV_MCP:v1"
+    },
+    "sap.mcpbuilder/translation": {
+      "ordId": "customer.mcpbuilder.s4:apiResource:API_BILLOFMATERIAL_COMPARISON_SRV_MCP:v1"
+    },
+    "sap.ord/originalApiResourceOrdId": "sap.s4:apiResource:API_BILLOFMATERIAL_COMPARISON_SRV:v1"
+  },
+  "$schema": "https://pages.github.tools.sap/CPA/mcp-protocol/spec-v1/mcp-server-card-spec.schema.json",
+  "remotes": [],
+  "capabilities": {
+    "tools": {},
+    "prompts": {}
+  },
+  "supportedProtocolVersions": [
+    "2025-11-25"
+  ],
+  "name": "sap.mcp/bills_of_material_comparison",
+  "title": "bills_of_material_comparison",
+  "version": "1.0.0",
+  "description": "MCP server for the bills_of_material_comparison service.",
+  "tools": [
+    {
+      "name": "GET_ComparisonResultSet",
+      "title": "GET_ComparisonResultSet",
+      "description": "Get entities from ComparisonResultSet",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Filter items by property values"
+          },
+          "inlinecount": {
+            "type": "string",
+            "description": "Include count of items",
+            "enum": ["allpages", "none"]
+          },
+          "select": {
+            "type": "array",
+            "description": "Select properties to be returned",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "BOMComparisonUUID","BOMComponentPrimary","BOMComponentSecondary",
+                "BOMComparisonResult","MaterialTypePrimary","MaterialTypeSecondary",
+                "BOMItemQuantityPrimary","BOMItemQuantitySecondary","BOMItemCategoryPrimary",
+                "BOMItemCategorySecondary","CompleteMaintStatusPrimary","CompleteMaintStatusSecondary",
+                "BOMItemDescriptionPrimary","BOMItemDescriptionSecondary","BOMHeaderBaseUnitPrimary",
+                "BOMHeaderBaseUnitSecondary","BOMItemUnitPrimary","BOMItemUnitSecondary",
+                "IsProductionRelevantPrimary","IsProductionRelevantSecond","ItemIsCostingRelevantPrimary",
+                "ItemIsCostingRelevantSecondary","IsHeaderDeletePrimary","IsHeaderDeleteSecondary",
+                "SpclProcurementTypePrimary","MatlIsConfigurablePrimary","IsMaterialProvisionPrimary",
+                "IsCADPrimary","LeadTimeOffsetPrimary","PurchasingGrouppPimary",
+                "DelivDurationInDaysPrimary","SupplierPrimary","BOMItemPricePrimary",
+                "BOMItemPriceUnitPrimary","NmbrOfVarblSizeItemPrimary","Size1Primary",
+                "Size2Primary","Size3Primary","QtyVariableSizeItemPrimary","FormulaKeyPrimary",
+                "GoodsReceiptDurationPrimary","MaterialGroupPrimary","SpclProcurementTypeSecondary",
+                "MatlIsConfigurableSecondary","IsMaterialProvisionSecondary","IsCADSecondary",
+                "LeadTimeOffsetSecondary","PurchasingGroupSecondary","DelivDurationInDaysSecondary",
+                "SupplierSecondary","BOMItemPriceSecondary","BomItemPriceUnitSecondary",
+                "NmbrOfVarblSizeItemSecondary","Size1Secondary","Size2Secondary","Size3Secondary",
+                "QtyVariableSizeItemSecondary","FormulaKeySecondary","GoodsReceiptDurationSecondary",
+                "MaterialGroupSecondary"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET_ComparisonResultSet_binary_BOMComparisonUUID",
+      "title": "GET_ComparisonResultSet_binary_BOMComparisonUUID",
+      "description": "Get entity from ComparisonResultSet by key",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bomcomparisonuuid"],
+        "properties": {
+          "bomcomparisonuuid": {
+            "type": "string",
+            "description": "GUID",
+            "format": "base64url"
+          },
+          "select": {
+            "type": "array",
+            "description": "Select properties to be returned",
+            "uniqueItems": true,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET_BOMComparison",
+      "title": "GET_BOMComparison",
+      "description": "Invoke function BOMComparison to compare two Bills of Material",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "materialprimary","plantprimary","bomvariantprimary","bomvariantusageprimary",
+          "bomversionprimary","bomvaliditydateprimary","changenumberprimary",
+          "materialsecondary","plantsecondary","bomvariantsecondary","bomvariantusagesecondary",
+          "bomversionsecondary","bomvaliditydatesecondary","changenumbersecondary",
+          "isbomitemnumber","isbomitemdescription","isbomitemcategory","isbomitemquantity"
+        ],
+        "properties": {
+          "materialprimary": { "type": "string", "description": "Primary material number (enclose in single quotes)" },
+          "plantprimary": { "type": "string", "description": "Primary plant (enclose in single quotes)" },
+          "bomvariantprimary": { "type": "string", "description": "Primary BOM variant (enclose in single quotes)" },
+          "bomvariantusageprimary": { "type": "string", "description": "Primary BOM variant usage (enclose in single quotes)" },
+          "bomversionprimary": { "type": "string", "description": "Primary BOM version (enclose in single quotes)" },
+          "bomvaliditydateprimary": { "type": "string", "description": "Primary validity date, format: datetime'2017-12-31T00:00'" },
+          "changenumberprimary": { "type": "string", "description": "Primary change number (enclose in single quotes)" },
+          "materialsecondary": { "type": "string", "description": "Secondary material number (enclose in single quotes)" },
+          "plantsecondary": { "type": "string", "description": "Secondary plant (enclose in single quotes)" },
+          "bomvariantsecondary": { "type": "string", "description": "Secondary BOM variant (enclose in single quotes)" },
+          "bomvariantusagesecondary": { "type": "string", "description": "Secondary BOM variant usage (enclose in single quotes)" },
+          "bomversionsecondary": { "type": "string", "description": "Secondary BOM version (enclose in single quotes)" },
+          "bomvaliditydatesecondary": { "type": "string", "description": "Secondary validity date, format: datetime'2017-12-31T00:00'" },
+          "changenumbersecondary": { "type": "string", "description": "Secondary change number (enclose in single quotes)" },
+          "isbomitemnumber": { "type": "boolean", "description": "Include BOM item number in comparison" },
+          "isbomitemdescription": { "type": "boolean", "description": "Include BOM item description in comparison" },
+          "isbomitemcategory": { "type": "boolean", "description": "Include BOM item category in comparison" },
+          "isbomitemquantity": { "type": "boolean", "description": "Include BOM item quantity in comparison" }
+        }
+      }
+    },
+    {
+      "name": "POST_batch",
+      "title": "POST_batch",
+      "description": "Group multiple requests into a single batch request payload",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["body"],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "Batch request body"
+          }
+        }
+      }
+    }
+  ]
+}
